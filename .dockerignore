@@ -1,0 +1,18 @@
+# 构建镜像时不需要、也不该带进去的东西
+**/node_modules
+**/dist
+**/.vite
+data
+apps/e2e
+.git
+.claude
+.trae-html-share-packages
+*.db
+*.db-wal
+*.db-shm
+.env
+.env.*
+**/.DS_Store
+**/playwright-report
+**/test-results
+docs/样式预览.html

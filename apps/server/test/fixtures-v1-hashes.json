@@ -1,0 +1,5 @@
+{
+ "password": "v1-parity-password",
+ "argon2": "$argon2id$v=19$m=65536,t=3,p=2$NCszwO4f6riBxljKvl5Sqw$w6W4jG+4Kou2O5mlV8G/vy65Avv46Pd5WCBSpWNfUIk",
+ "scrypt": "scrypt$16384$8$1$a305b14ea354fb8fb7f66d7133a26b1e$45de67b4f92859750e6e29bfb5be97836bbe95156bbe3d6002122109f45385cb"
+}

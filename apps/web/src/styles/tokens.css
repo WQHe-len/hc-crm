@@ -1,0 +1,143 @@
+/* ==========================================================================
+   桦澄传媒 CRM v2 · 设计令牌
+   规则：页面和组件里只用下面的变量，不直接写颜色、字号、圆角。
+   命名按用途（text- / bg- / border- / status-），以后加深色主题只改右值。
+   ========================================================================== */
+
+:root {
+  /* ---------- 品牌 ---------- */
+  --brand-ink: #16161A;            /* 主按钮、重点推进 */
+  --brand-purple: #6A59D9;         /* 焦点边框、未读圆点 */
+  --brand-purple-hover: #5647BF;   /* 文字链接（6.9:1） */
+  --brand-purple-strong: #4A3DAA;  /* 紫色文字 */
+  --brand-purple-soft: #BEB6F2;    /* 导航选中底 */
+  --brand-purple-bg: #F0EDFB;      /* 选中行底 */
+  --brand-sage: #BBD979;           /* 已成交、积极点缀 */
+  --brand-sage-soft: #E4F2C4;
+  --brand-sage-strong: #3D5A1F;    /* 绿色文字（7.8:1） */
+
+  /* ---------- 灰阶（10 级） ---------- */
+  --gray-0: #FFFFFF;
+  --gray-25: #FAFAFB;
+  --gray-50: #F2F2F2;
+  --gray-100: #ECECF0;
+  --gray-200: #E1E1E6;
+  --gray-300: #C9C9D0;
+  --gray-400: #9C9CA5;
+  --gray-500: #6B6B75;
+  --gray-700: #4A4A52;
+  --gray-900: #16161A;
+
+  /* ---------- 文字 ---------- */
+  --text-primary: var(--gray-900);
+  --text-secondary: var(--gray-700);   /* 8.8:1 */
+  --text-tertiary: var(--gray-500);    /* 5.3:1，替代旧版 #8B8B94 */
+  --text-disabled: var(--gray-400);    /* 只用于禁用和占位符 */
+  --text-on-dark: #FFFFFF;
+  --text-link: var(--brand-purple-hover);
+
+  /* ---------- 背景 ---------- */
+  --bg-page: var(--gray-50);
+  --bg-surface: var(--gray-0);
+  --bg-subtle: var(--gray-25);      /* 表头、看板卡片、输入框只读 */
+  --bg-muted: var(--gray-50);       /* 分段切换器底、灰色徽标 */
+  --bg-hover: #F5F5F7;              /* 行悬停、菜单项悬停 */
+  --bg-selected: var(--brand-purple-soft);
+  --bg-selected-row: var(--brand-purple-bg);
+  --bg-scrim: rgba(22, 22, 26, .32);
+
+  /* ---------- 边框与焦点 ---------- */
+  --border-default: var(--gray-100);
+  --border-strong: var(--gray-200);
+  --border-hover: var(--gray-300);
+  --border-focus: var(--brand-purple);
+  --focus-ring: 0 0 0 3px rgba(106, 89, 217, .28);
+  --error-ring: 0 0 0 3px rgba(196, 43, 50, .14);
+
+  /* ---------- 语义色（文字 / 背景 / 边框） ---------- */
+  --success-text: #3D5A1F;  --success-bg: #EEF6DC;  --success-border: #BBD979;
+  --warning-text: #8A5A12;  --warning-bg: #FBF3D7;  --warning-border: #F3DF9E;  --warning-solid: #E2993A;
+  --danger-text: #C42B32;   --danger-bg: #FDECEC;   --danger-border: #F5C2C4;
+  --danger-solid: #C9343A;  --danger-solid-hover: #A9252B;   /* 白字 5.2:1 */
+  --info-text: #1F5FA8;     --info-bg: #E8F1FB;     --info-border: #B9D3F0;
+
+  /* ---------- 业务状态 ---------- */
+  /* 跟进状态（胶囊） */
+  --status-new-fg: var(--text-secondary);      --status-new-bg: #FFFFFF;           --status-new-border: var(--border-strong);
+  --status-key-fg: #FFFFFF;                    --status-key-bg: var(--brand-ink);  --status-key-border: var(--brand-ink);
+  --status-ongoing-fg: var(--brand-sage-strong); --status-ongoing-bg: #FFFFFF;     --status-ongoing-border: var(--brand-sage);
+  --status-wait-fg: var(--brand-purple-strong);  --status-wait-bg: #FFFFFF;        --status-wait-border: var(--brand-purple-soft);
+  --status-won-fg: var(--brand-ink);           --status-won-bg: var(--brand-sage); --status-won-border: var(--brand-sage);
+  --status-pause-fg: var(--text-secondary);    --status-pause-bg: var(--gray-50);  --status-pause-border: var(--gray-50);
+  --status-lost-fg: var(--text-tertiary);      --status-lost-bg: #FFFFFF;          --status-lost-border: var(--border-strong); /* 虚线 */
+  /* 超期 */
+  --overdue-bg: var(--danger-solid);  --overdue-fg: #FFFFFF;
+  --due-bg: var(--warning-bg);        --due-fg: var(--warning-text);  --due-border: var(--warning-border);
+  /* 待主管理员裁定（报备待裁定、冲突待裁定、导入撞单） */
+  --arbitration-fg: var(--info-text); --arbitration-bg: var(--info-bg);
+
+  /* 自定义跟进状态备选色：文字 / 边框（白底） */
+  --custom-1-fg: #0E6E66; --custom-1-border: #9FD1CB;  /* 青，当前“待签约” */
+  --custom-2-fg: #A04A16; --custom-2-border: #EBC0A2;  /* 铜橙 */
+  --custom-3-fg: #A12659; --custom-3-border: #EBB4CB;  /* 玫红 */
+  --custom-4-fg: #35577A; --custom-4-border: #B4C6D8;  /* 石板蓝 */
+  --custom-5-fg: #7B2E7A; --custom-5-border: #D8B6D7;  /* 梅紫 */
+  --custom-6-fg: #6B4F2A; --custom-6-border: #D3C2A8;  /* 栗棕 */
+
+  /* ---------- 字体（6 档，最小 12px） ---------- */
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei",
+               "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --fs-xs: 12px;   /* 表头、标签、辅助说明 */
+  --fs-sm: 13px;   /* 按钮、输入框、卡片正文 */
+  --fs-md: 14px;   /* 正文、表格、导航 */
+  --fs-lg: 16px;   /* 区块标题、抽屉标题 */
+  --fs-xl: 20px;   /* 页面标题、弹窗大标题 */
+  --fs-2xl: 24px;  /* 登录标题、页头数字 */
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --lh-body: 1.6;
+  --lh-tight: 1.4;
+
+  /* ---------- 间距（4px 基数） ---------- */
+  --space-1: 4px;  --space-2: 8px;  --space-3: 12px; --space-4: 16px;
+  --space-5: 20px; --space-6: 24px; --space-8: 32px; --space-10: 40px;
+
+  /* ---------- 圆角（4 档） ---------- */
+  --r-sm: 6px;     /* 标签、复选框、提示气泡 */
+  --r-md: 12px;    /* 看板卡片、菜单、提示条、导航项 */
+  --r-lg: 20px;    /* 侧栏、卡片、看板列、抽屉、弹窗 */
+  --r-full: 999px; /* 按钮、输入框、分段、状态胶囊 */
+
+  /* ---------- 投影（3 档） ---------- */
+  --sh-1: 0 1px 2px rgba(22, 22, 26, .04), 0 6px 20px rgba(22, 22, 26, .05);
+  --sh-2: 0 4px 12px rgba(22, 22, 26, .08), 0 12px 32px rgba(22, 22, 26, .10);
+  --sh-3: 0 12px 40px rgba(22, 22, 26, .16);
+
+  /* ---------- 动效 ---------- */
+  --dur-fast: 120ms;  /* 悬停 */
+  --dur-base: 200ms;  /* 菜单、浮层 */
+  --dur-slow: 280ms;  /* 抽屉、弹窗 */
+  --ease: cubic-bezier(.2, .8, .2, 1);
+
+  /* ---------- 层级 ---------- */
+  --z-dropdown: 100;
+  --z-drawer: 200;
+  --z-modal: 300;
+  --z-toast: 400;
+
+  /* ---------- 布局 ---------- */
+  --layout-sidebar: 236px;
+  --layout-sidebar-collapsed: 72px;  /* 宽度 < 1360 */
+  --layout-topbar: 56px;
+  --layout-gutter: 12px;             /* 外框和容器之间 */
+  --layout-pad: 24px;                /* 卡片内边距 */
+  --row-h: 48px;
+  --row-h-compact: 40px;
+  --drawer-w: 560px;
+  --control-h: 40px;                 /* 表单输入框 */
+  --control-h-sm: 32px;              /* 筛选行 */
+  --btn-h: 36px;
+  --btn-h-sm: 28px;
+}

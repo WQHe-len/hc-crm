@@ -1,0 +1,30 @@
+node_modules/
+dist/
+coverage/
+playwright-report/
+test-results/
+# 端到端测试每次新建的空库、登录状态、打包出来的页面
+apps/e2e/.tmp/
+apps/e2e/.auth/
+apps/e2e/.web/
+
+# 打给服务器的发布包（sh deploy/package.sh）
+release/
+
+# 数据库和密钥一律不进仓库
+data/
+*.db
+*.db-wal
+*.db-shm
+.env
+.env.*
+!.env.example
+
+.DS_Store
+*.log
+
+# 本机工具配置（预览服务的启动命令里有本机路径）
+.claude/
+
+# 清宝测试题的结果（模型的回答，每次跑都不一样）
+apps/server/eval/results/

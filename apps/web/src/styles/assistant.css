@@ -1,0 +1,152 @@
+/* 清宝的对话页（规则文档 16.6）。规则同设计规范：只用 var(--…)，不直接写颜色、字号、圆角。 */
+
+/* 两栏：左边对话列表（可以收起），右边对话区；撑满内容区，各自滚动 */
+.app-qb { display: grid; grid-template-columns: 260px minmax(0, 1fr); height: 100%; min-height: 0; }
+.app-qb.is-collapsed { grid-template-columns: minmax(0, 1fr); }
+
+/* 左栏 */
+.app-qb-list { display: flex; flex-direction: column; gap: var(--space-2); min-height: 0; overflow: auto;
+  padding: var(--space-4) var(--space-3); border-right: 1px solid var(--border-default); }
+.app-qb-list__head { display: flex; align-items: center; gap: var(--space-1); }
+.app-qb-new { flex: 1; justify-content: flex-start; }
+.app-qb-list__label { margin: var(--space-2) var(--space-2) 0; }
+.app-qb-list__empty { padding: var(--space-2); margin: 0; }
+.app-qb-list__loading { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-2); }
+.app-qb-items { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.app-qb-item-row { position: relative; display: flex; align-items: center; border-radius: var(--r-md); }
+.app-qb-item-row:hover { background: var(--bg-hover); }
+.app-qb-item-row.is-active { background: var(--bg-selected-row); }
+.app-qb-item { flex: 1; min-width: 0; display: flex; align-items: center; gap: var(--space-2); padding: var(--space-2) var(--space-2) var(--space-2) var(--space-3);
+  border: 0; border-radius: var(--r-md); background: transparent; font: inherit; font-size: var(--fs-sm); color: var(--text-primary); text-align: left; cursor: pointer; }
+.app-qb-item:focus-visible { outline: 0; box-shadow: var(--focus-ring); }
+.app-qb-item-row.is-active .app-qb-item { font-weight: var(--fw-medium); }
+.app-qb-item__title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.app-qb-item__time { flex: 0 0 auto; }
+/* “⋯”平时藏起来，悬停、聚焦、菜单打开时才出现，和时间叠在同一个位置 */
+.app-qb-item__more { position: absolute; right: var(--space-1); opacity: 0; background: var(--bg-surface); }
+.app-qb-item-row:hover .app-qb-item__more, .app-qb-item__more:focus-visible, .app-qb-item__more[aria-expanded="true"] { opacity: 1; }
+.app-qb-menu { position: absolute; right: 0; top: calc(100% + var(--space-1)); }
+.app-qb-rename { width: 100%; }
+
+/* 右栏 */
+.app-qb-chat { display: flex; flex-direction: column; min-height: 0; min-width: 0; }
+.app-qb-chat__head { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-3) var(--layout-pad); border-bottom: 1px solid var(--border-default); }
+.app-qb-chat--welcome .app-qb-chat__head { border-bottom: 0; }
+.app-qb-chat__title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* 新对话：问候语、快捷入口、大输入框、示例问题 */
+.app-qb-welcome { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-5);
+  width: 100%; max-width: 760px; margin: 0 auto; padding: var(--space-8) var(--layout-pad); }
+.app-qb-greeting { margin: 0; font-size: var(--fs-2xl); font-weight: var(--fw-semibold); line-height: var(--lh-tight); color: var(--text-primary); text-align: center; }
+.app-qb-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2); }
+/* 清宝从输入框右上角探出头：插画底边是平的，正好压在输入框上沿（96×75，往下压 1px 盖住接缝） */
+/* 清宝从输入框后面探出头：只露到眼镜下面一点，下半截被输入框挡住 */
+.app-qb-composer-wrap { position: relative; width: 100%; padding-top: 63px; }
+.app-qb-composer-wrap .app-qb-composer { z-index: 1; }
+.app-qb-peek { position: absolute; right: var(--space-6); top: 0; width: 96px; height: 75px; pointer-events: none; }
+.app-qb-suggestions { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); width: 100%; }
+.app-qb-suggest { display: inline-flex; align-items: center; gap: var(--space-2); height: var(--btn-h); padding: 0 var(--space-4);
+  border: 1px solid var(--border-default); border-radius: var(--r-full); background: var(--bg-surface); font: inherit; font-size: var(--fs-sm);
+  color: var(--text-primary); cursor: pointer; transition: background var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease); }
+.app-qb-suggest:hover { background: var(--bg-hover); border-color: var(--border-hover); }
+.app-qb-suggest:focus-visible { outline: 0; box-shadow: var(--focus-ring); }
+.app-qb-suggest:disabled { color: var(--text-disabled); cursor: not-allowed; }
+.app-qb-suggest .hc-icon { color: var(--text-tertiary); }
+.app-qb-footnote { margin: 0; padding: var(--space-3) var(--layout-pad); text-align: center; }
+
+/* 输入框 */
+.app-qb-composer { position: relative; display: flex; flex-direction: column; gap: var(--space-2); width: 100%; padding: var(--space-3) var(--space-3) var(--space-2) var(--space-4);
+  border: 1px solid var(--border-strong); border-radius: var(--r-lg); background: var(--bg-surface); box-shadow: var(--sh-1);
+  transition: border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease); }
+.app-qb-composer:focus-within { border-color: var(--border-focus); box-shadow: var(--focus-ring); }
+.app-qb-input { width: 100%; min-height: 24px; max-height: 200px; padding: 0; border: 0; outline: 0; resize: none; background: transparent;
+  font: inherit; font-size: var(--fs-md); line-height: var(--lh-body); color: var(--text-primary); field-sizing: content; }
+.app-qb-composer--large .app-qb-input { min-height: 72px; }
+.app-qb-input::placeholder { color: var(--text-disabled); }
+.app-qb-composer__foot { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.app-qb-composer__error { margin: 0; }
+.app-qb-send { flex: 0 0 auto; }
+
+/* 消息 */
+.app-qb-messages { flex: 1; min-height: 0; overflow: auto; }
+.app-qb-thread { display: flex; flex-direction: column; gap: var(--space-5); max-width: 880px; margin: 0 auto; padding: var(--space-6) var(--layout-pad); }
+.app-qb-bottom { display: flex; flex-direction: column; gap: var(--space-2); width: 100%; max-width: 880px; margin: 0 auto; padding: var(--space-2) var(--layout-pad) var(--space-4); }
+.app-qb-long { align-items: center; justify-content: space-between; }
+.app-qb-msg { display: flex; gap: var(--space-3); min-width: 0; }
+.app-qb-msg--user { justify-content: flex-end; }
+.app-qb-bubble { max-width: 75%; padding: var(--space-2) var(--space-4); border-radius: var(--r-md); background: var(--bg-muted);
+  font-size: var(--fs-md); line-height: var(--lh-body); color: var(--text-primary); white-space: pre-wrap; overflow-wrap: anywhere; }
+.app-qb-avatar { flex: 0 0 auto; width: 32px; height: 32px; }
+.app-qb-art { flex: 0 0 auto; width: 48px; height: auto; }
+.app-qb-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--space-2); }
+.app-qb-progress { display: flex; align-items: center; gap: var(--space-2); margin: var(--space-3) 0 0; font-size: var(--fs-sm); color: var(--text-secondary); }
+.app-qb-actions { display: flex; align-items: center; gap: var(--space-1); }
+.app-qb-actions .hc-btn--text { margin-left: calc(var(--space-2) * -1); }
+.app-qb-steps summary { cursor: pointer; width: fit-content; }
+.app-qb-steps ol { margin: var(--space-1) 0 0; padding-left: var(--space-5); }
+
+/* 回答正文（Markdown） */
+.app-qb-md { display: flex; flex-direction: column; gap: var(--space-2); font-size: var(--fs-md); line-height: var(--lh-body); color: var(--text-primary); overflow-wrap: anywhere; }
+.app-qb-md p, .app-qb-md ul, .app-qb-md ol, .app-qb-md pre, .app-qb-md blockquote { margin: 0; }
+.app-qb-md ul, .app-qb-md ol { padding-left: var(--space-5); display: flex; flex-direction: column; gap: var(--space-1); }
+.app-qb-md strong, .app-qb-heading { font-weight: var(--fw-semibold); }
+.app-qb-md code { padding: 0 var(--space-1); border-radius: var(--r-sm); background: var(--bg-muted); font-family: var(--font-mono); font-size: var(--fs-sm); }
+.app-qb-md pre { padding: var(--space-3); border-radius: var(--r-md); background: var(--bg-subtle); font-family: var(--font-mono); font-size: var(--fs-sm); white-space: pre-wrap; }
+.app-qb-md blockquote { padding-left: var(--space-3); border-left: 2px solid var(--border-strong); color: var(--text-secondary); }
+.app-qb-table { max-width: 100%; overflow-x: auto; }
+/* 客户名：点了打开客户详情抽屉，样子和文字链接一样 */
+.app-qb-link { padding: 0; border: 0; background: none; font: inherit; color: var(--text-link); cursor: pointer; }
+.app-qb-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.app-qb-link:focus-visible { outline: 0; box-shadow: var(--focus-ring); border-radius: var(--r-sm); }
+
+/* 没开通、出错时的清宝插画 */
+.app-qb-empty-art { width: 96px; height: auto; }
+
+/* 系统管理 · 智能助手 */
+.app-qb-admin { max-width: 880px; }
+.app-qb-admin__art { width: 40px; height: auto; }
+.app-qb-admin__kv { grid-template-columns: 96px minmax(0, 1fr); }
+
+/* 窄屏：对话列表窄一点 */
+@media (max-width: 1100px) {
+  .app-qb { grid-template-columns: 220px minmax(0, 1fr); }
+}
+
+/* ---------- 第二步：截图、草稿卡片、导入预览里的清宝建议（16.2） ---------- */
+
+/* 输入框：拖文件进来时高亮；挂着的截图 */
+.app-qb-composer.is-dragging { border-style: dashed; border-color: var(--border-focus); background: var(--bg-selected-row); }
+.app-qb-attached { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-2); border-radius: var(--r-md); background: var(--bg-subtle); }
+.app-qb-attached img { width: 56px; height: 56px; object-fit: cover; border-radius: var(--r-sm); box-shadow: inset 0 0 0 1px var(--border-default); }
+.app-qb-attached .hc-cap { flex: 1; min-width: 0; }
+.app-qb-composer__foot .app-qb-composer__hint, .app-qb-composer__foot .app-qb-composer__error { flex: 1; min-width: 0; }
+/* 问题里附过截图：截图本身不存，只留这个标记 */
+.app-qb-attach-chip { display: flex; align-items: center; gap: var(--space-1); width: fit-content; margin-bottom: var(--space-1); font-size: var(--fs-xs); color: var(--text-tertiary); }
+
+/* 草稿卡片 */
+.app-qb-draft { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-4); border: 1px solid var(--border-strong); border-radius: var(--r-md); background: var(--bg-surface); }
+.app-qb-draft.is-muted { background: var(--bg-subtle); color: var(--text-tertiary); }
+.app-qb-draft__head { display: flex; align-items: center; gap: var(--space-2); }
+.app-qb-draft__line { display: flex; align-items: baseline; gap: var(--space-2); margin: 0; }
+.app-qb-draft__field { display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; margin: 0; padding: 0; border: 0; }
+.app-qb-draft__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--space-3); }
+.app-qb-draft__grid .hc-input { width: 100%; }
+.app-qb-draft__note { min-height: 64px; }
+.app-qb-draft__choices { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); }
+.app-qb-draft__item { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-2); }
+.app-qb-draft__budget { width: 160px; }
+.app-qb-draft__same { align-items: center; flex-wrap: wrap; }
+.app-qb-draft__foot { display: flex; align-items: center; justify-content: flex-end; gap: var(--space-2); }
+.app-qb-draft__foot .hc-field__error { margin-right: auto; }
+.app-qb-draft__results { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-1); font-size: var(--fs-sm); }
+.app-qb-draft__results li { display: flex; align-items: center; gap: var(--space-2); }
+.app-qb-draft__results .is-ok { color: var(--success-text); }
+.app-qb-draft__results .is-failed { color: var(--danger-text); }
+
+/* 导入预览里的清宝建议：虚线边框 + 清宝图标 + 中性色文字，不和任何业务状态撞色
+   （蓝色只表示“等主管理员裁定”，实色红只给已超期和危险按钮，紫边已经是“等待反馈”） */
+.app-import-qingbao { align-items: center; }
+.app-import-qingbao > span:first-of-type { flex: 1; }
+.app-qb-suggestion { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-2); padding: var(--space-2); border-radius: var(--r-md); background: var(--bg-subtle); }
+.app-qb-suggest-tag { display: inline-flex; align-items: center; gap: var(--space-1); height: 22px; padding: 0 var(--space-2);
+  border: 1px dashed var(--border-hover); border-radius: var(--r-sm); background: var(--bg-surface); font-size: var(--fs-xs); color: var(--text-secondary); }

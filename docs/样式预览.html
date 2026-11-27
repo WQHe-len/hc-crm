@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>桦澄传媒 CRM v2 · 组件预览</title>
+<link rel="stylesheet" href="../apps/web/src/styles/tokens.css">
+<link rel="stylesheet" href="../apps/web/src/styles/components.css">
+<style>
+  .demo { max-width: 1200px; margin: 0 auto; padding: 32px 24px 80px; display: flex; flex-direction: column; gap: 20px; }
+  .demo section { padding: 24px 28px; display: flex; flex-direction: column; gap: 16px; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: start; }
+</style>
+</head>
+<body class="hc">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+  <symbol id="i-bell-off" viewBox="0 0 24 24"><path d="M8.7 3A6 6 0 0 1 18 8c0 2 .2 3.7.6 5M17 17H3s3-2 3-9c0-.6.1-1.2.3-1.7M10.3 21a1.94 1.94 0 0 0 3.4 0M3 3l18 18"/></symbol>
+  <symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M6 2h12M6 22h12M7 2v4a5 5 0 0 0 10 0V2M7 22v-4a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18M7 21h10M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></symbol>
+  <symbol id="i-import" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></symbol>
+</svg>
+
+<div class="hc-root demo">
+  <div class="row"><img src="../apps/web/public/hc-logo.png" alt="" width="48" height="48" style="object-fit:contain"><h1 class="hc-title-page">桦澄传媒 CRM v2 · 组件预览</h1></div>
+
+  <section class="hc-panel">
+    <h2 class="hc-title-section">按钮</h2>
+    <div class="row">
+      <button class="hc-btn hc-btn--primary"><svg class="hc-icon hc-icon--sm"><use href="#i-check"/></svg>保存跟进</button>
+      <button class="hc-btn hc-btn--secondary"><svg class="hc-icon hc-icon--sm"><use href="#i-import"/></svg>导入周报</button>
+      <button class="hc-btn hc-btn--text">取消</button>
+      <button class="hc-btn hc-btn--danger"><svg class="hc-icon hc-icon--sm"><use href="#i-trash"/></svg>彻底删除</button>
+      <button class="hc-btn hc-btn--primary" disabled>禁用</button>
+      <button class="hc-btn hc-btn--secondary is-loading"><span class="hc-spinner"></span>正在导入</button>
+      <button class="hc-btn hc-btn--secondary hc-btn--icon" aria-label="通知"><svg class="hc-icon"><use href="#i-bell"/></svg></button>
+      <button class="hc-btn hc-btn--primary hc-btn--sm"><svg class="hc-icon hc-icon--sm"><use href="#i-plus"/></svg>新增跟进</button>
+      <button class="hc-btn hc-btn--secondary hc-btn--sm">导出所选</button>
+    </div>
+  </section>
+
+  <section class="hc-panel">
+    <h2 class="hc-title-section">状态标签</h2>
+    <div class="row">
+      <span class="hc-status">新增客户</span><span class="hc-status hc-status--key">重点推进</span><span class="hc-status hc-status--ongoing">持续跟进</span><span class="hc-status hc-status--wait">等待反馈</span><span class="hc-status hc-status--custom-1">待签约</span><span class="hc-status hc-status--won">已成交</span><span class="hc-status hc-status--pause">暂缓</span><span class="hc-status hc-status--lost">已流失</span>
+    </div>
+    <div class="row">
+      <span class="hc-overdue hc-overdue--over"><svg class="hc-icon hc-icon--sm"><use href="#i-clock"/></svg>超 3 周</span>
+      <span class="hc-overdue hc-overdue--due"><svg class="hc-icon hc-icon--sm"><use href="#i-clock"/></svg>本周到期</span>
+      <span class="hc-overdue hc-overdue--off"><svg class="hc-icon hc-icon--sm"><use href="#i-bell-off"/></svg>不提醒</span>
+      <span class="hc-badge hc-badge--success"><svg class="hc-icon hc-icon--sm"><use href="#i-check"/></svg>有效</span>
+      <span class="hc-badge hc-badge--arbitration"><svg class="hc-icon hc-icon--sm"><use href="#i-hourglass"/></svg>待裁定</span>
+      <span class="hc-badge hc-badge--danger"><svg class="hc-icon hc-icon--sm"><use href="#i-x"/></svg>未通过</span>
+      <span class="hc-badge hc-badge--outline">同名</span>
+      <span class="hc-conflict-mark"><svg class="hc-icon hc-icon--sm"><use href="#i-scale"/></svg>冲突待裁定</span>
+      <span class="hc-source"><svg class="hc-icon hc-icon--sm"><use href="#i-pen"/></svg>手工</span>
+      <span class="hc-source"><svg class="hc-icon hc-icon--sm"><use href="#i-file"/></svg>周报导入</span>
+      <span class="hc-count">24</span><span class="hc-count hc-count--arbitration">3</span>
+    </div>
+  </section>
+
+  <section class="hc-panel">
+    <h2 class="hc-title-section">表单</h2>
+    <div class="grid">
+      <div class="hc-field"><label class="hc-field__label" for="a">客户名称 <span class="hc-field__req">*</span></label><div class="hc-input"><input id="a" placeholder="客户名称"></div></div>
+      <div class="hc-field"><label class="hc-field__label" for="b">新密码</label><div class="hc-input is-error"><input id="b" type="password" value="123456"></div><span class="hc-field__error">至少 8 位，需要同时包含字母和数字</span></div>
+      <div class="hc-field"><label class="hc-field__label" for="c">归属销售</label><div class="hc-input is-readonly"><input id="c" value="陈静（本人）" readonly></div></div>
+      <div class="hc-field"><label class="hc-field__label" for="d">说明（选填）</label><textarea id="d" class="hc-textarea" placeholder="写了算一次跟进"></textarea></div>
+      <div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start">
+        <label class="hc-checkbox"><input type="checkbox" checked>只看超期</label>
+        <label class="hc-switch"><input type="checkbox" checked><span class="hc-switch__track"></span>立即生效的设置</label>
+        <div class="hc-seg" role="group" aria-label="报备日期"><button class="hc-seg__item">全部</button><button class="hc-seg__item" aria-pressed="true">近 30 天</button><button class="hc-seg__item">本月</button></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start">
+        <label class="hc-search"><svg class="hc-icon hc-icon--sm"><use href="#i-search"/></svg><input type="search" placeholder="搜索客户"></label>
+        <button class="hc-filter">销售 <b>全部</b></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="hc-panel">
+    <h2 class="hc-title-section">表格</h2>
+    <div class="hc-batchbar"><b>已选 1 个客户</b><button class="hc-btn hc-btn--sm">导出所选</button><button class="hc-btn hc-btn--sm">批量转移</button></div>
+    <div class="hc-table-wrap">
+      <table class="hc-table">
+        <thead><tr><th class="is-check"><input type="checkbox" aria-label="全选"></th><th>客户</th><th>归属销售</th><th>状态</th><th aria-sort="descending"><button>报备日期 ↓</button></th><th class="is-num">预算</th><th>最近动向</th><th>超期</th></tr></thead>
+        <tbody>
+          <tr aria-selected="true"><td><input type="checkbox" checked aria-label="选择"></td><td><b>星河传媒</b></td><td>陈静</td><td><span class="hc-status hc-status--key">重点推进</span></td><td>11-18</td><td class="is-num">30 万</td><td class="is-muted">11.16-11.20 · 确认二期投放档期</td><td></td></tr>
+          <tr><td><input type="checkbox" aria-label="选择"></td><td><b>云帆科技</b></td><td>周航</td><td><span class="hc-status hc-status--wait">等待反馈</span></td><td>10-12</td><td class="is-num">1.2 万</td><td class="is-muted">10.26-10.30 · 报价已发，等法务</td><td><span class="hc-overdue hc-overdue--over">超 3 周</span></td></tr>
+          <tr><td><input type="checkbox" aria-label="选择"></td><td><b>青禾食品</b></td><td>林悦</td><td><span class="hc-status hc-status--ongoing">持续跟进</span></td><td>11-05</td><td class="is-num">8 万</td><td class="is-muted">11.09-11.13 · 样片反馈中</td><td><span class="hc-overdue hc-overdue--due">本周到期</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="hc-pagination"><button aria-current="page">1</button><button>2</button><button>3</button></div>
+  </section>
+
+  <section class="hc-panel">
+    <h2 class="hc-title-section">反馈与看板</h2>
+    <div class="grid">
+      <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-start">
+        <div class="hc-alert hc-alert--success"><svg class="hc-icon hc-icon--sm"><use href="#i-check"/></svg><span><b>无冲突</b>　可以提交。</span></div>
+        <div class="hc-alert hc-alert--danger"><svg class="hc-icon hc-icon--sm"><use href="#i-alert"/></svg><span><b>存在冲突</b>　提交后由主管理员裁定。</span></div>
+        <div class="hc-alert hc-alert--warning"><svg class="hc-icon hc-icon--sm"><use href="#i-alert"/></svg><span><b>疑似冲突</b>　主管理员会确认是不是同一家。</span></div>
+        <div class="hc-toast">已保存跟进<button class="hc-btn">撤销</button></div>
+      </div>
+      <div class="hc-col" style="height:300px">
+        <div class="hc-col__head"><span class="hc-status hc-status--ongoing">持续跟进</span><span class="hc-count">24</span></div>
+        <div class="hc-col__body">
+          <article class="hc-card"><b class="hc-card__name">北辰文旅</b><div class="hc-card__meta"><span class="hc-avatar hc-avatar--sm">陈</span>陈静<span class="hc-card__budget">20 万</span></div><p class="hc-card__recent">10.19-10.23 · 方案二稿已发</p><div><span class="hc-overdue hc-overdue--over">超 4 周</span></div></article>
+          <article class="hc-card is-hover"><b class="hc-card__name">远山贸易</b><div class="hc-card__meta"><span class="hc-avatar hc-avatar--sm">周</span>周航<span class="hc-card__budget">3.5 万</span></div><p class="hc-card__recent">11.09-11.13 · 寄送样刊</p></article>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div class="hc-steps"><span class="hc-step is-done"><span class="hc-step__n">✓</span>上传</span><span class="hc-steps__line"></span><span class="hc-step" aria-current="step"><span class="hc-step__n">2</span>预览</span><span class="hc-steps__line"></span><span class="hc-step"><span class="hc-step__n">3</span>结果</span></div>
+        <div class="hc-progress"><span style="width:64%"></span></div>
+        <div class="hc-block-done hc-panel"><svg class="hc-icon"><use href="#i-check"/></svg><b>超期未跟进</b>没有超期或本周到期的客户</div>
+      </div>
+    </div>
+  </section>
+</div>
+</body>
+</html>

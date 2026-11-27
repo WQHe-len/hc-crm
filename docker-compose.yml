@@ -1,0 +1,38 @@
+# 桦澄CRM。在服务器上的项目目录里运行：
+#   docker compose up -d --build     # 第一次启动，以及每次更新代码以后
+#   docker compose logs -f app       # 看运行日志
+# 详细步骤见 docs/部署与运维手册.md。需要改的设置写在同目录的 .env 文件里（样例见 .env.example）。
+services:
+  app:
+    build:
+      context: .
+      args:
+        NODE_IMAGE: ${NODE_IMAGE:-node:24-bookworm-slim}
+        NPM_REGISTRY: ${NPM_REGISTRY:-https://registry.npmmirror.com}
+        APT_MIRROR: ${APT_MIRROR:-}
+    image: hc-crm
+    container_name: hc-crm
+    restart: unless-stopped
+    init: true
+    environment:
+      # 前面有 Nginx 转发，按它补上的地址取访问者 IP（登录限速、审计都用得到）
+      TRUST_PROXY: "1"
+      BACKUP_KEEP_DAYS: ${BACKUP_KEEP_DAYS:-30}
+      # 智能助手“清宝”（2.0）：同目录 .env 里不填密钥，清宝就不显示
+      ASSISTANT_BASE_URL: ${ASSISTANT_BASE_URL:-}
+      ASSISTANT_API_KEY: ${ASSISTANT_API_KEY:-}
+      ASSISTANT_CHAT_MODEL: ${ASSISTANT_CHAT_MODEL:-}
+      ASSISTANT_VISION_MODEL: ${ASSISTANT_VISION_MODEL:-}
+      ASSISTANT_PRICE_INPUT: ${ASSISTANT_PRICE_INPUT:-}
+      ASSISTANT_PRICE_OUTPUT: ${ASSISTANT_PRICE_OUTPUT:-}
+    ports:
+      # 只给本机的 Nginx 用，外面访问不到这个端口
+      - "127.0.0.1:${APP_PORT:-8787}:8787"
+    volumes:
+      # 数据库 app.db 和每两周一次的自动备份 backups/ 都在这里；更新、重建容器都不会动它
+      - ./data:/data
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
